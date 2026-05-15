@@ -1,0 +1,39 @@
+<div class="gallery-container">
+  <div class="gallery-header">
+    <h1>Galeria de Gatos 🐱</h1>
+    <button mat-raised-button color="primary" (click)="reloadGallery()" [disabled]="loading()">
+      <mat-icon>refresh</mat-icon>
+      Carregar Novos
+    </button>
+  </div>
+
+  <div *ngIf="loading()" class="loading">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Carregando fotos...</p>
+  </div>
+
+  <div *ngIf="error()" class="error">
+    <p>{{ error() }}</p>
+    <button mat-raised-button color="warn" (click)="reloadGallery()">
+      Tentar Novamente
+    </button>
+  </div>
+
+  <div *ngIf="cats().length > 0 && !loading()" class="slider-wrapper">
+    <div #swiperContainer class="swiper">
+      <div class="swiper-wrapper">
+        <div *ngFor="let cat of cats()" class="swiper-slide">
+          <img [src]="cat.url" [alt]="'Gato ' + cat.id" class="slide-image" />
+        </div>
+      </div>
+
+      <!-- Pagination (dots) -->
+      <div class="swiper-pagination"></div>
+
+      <!-- Navigation buttons -->
+      <button class="swiper-button-prev"></button>
+      <button class="swiper-button-next"></button>
+    </div>
+  </div>
+</div>
+
